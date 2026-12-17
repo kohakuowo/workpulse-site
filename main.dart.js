@@ -100889,8 +100889,6 @@ if(t.e2.b(a))return J.im(J.aSq(a),a.byteOffset,a.byteLength)
 if(t.Cm.b(a))return new Uint8Array(A.fN(a))
 return null}}
 A.xA.prototype={
-G(a,b){this.a.G(0,b)
-return $.aNQ().G(0,"flutter."+b)},
 cU(a,b,c){A.AF(c,"value")
 this.a.n(0,b,c)
 return $.aNQ().pe(a,"flutter."+b,c)}}
@@ -101768,8 +101766,9 @@ for(;;)switch(s){case 0:s=2
 return A.k(q.a.a,$async$uJ)
 case 2:p=q.b
 p===$&&A.a()
+p.a.G(0,a)
 s=3
-return A.k(p.G(0,a),$async$uJ)
+return A.k($.aNQ().G(0,"flutter."+a),$async$uJ)
 case 3:return A.q(null,r)}})
 return A.r($async$uJ,r)},
 vk(a,b){return this.a83(a,b)},
@@ -107900,8 +107899,7 @@ p=A.an(r.h(0,"planetTerrain"))
 k.k4=A.bfY(p==null?"cloud":p)
 k.ok=k.ahe("planetItems",A.bfo(),k.gatg(),t.ZG)
 if(A.ft(r.h(0,j))!==!0){k.ok=k.ajk(k.ok)
-s.cU("Bool",j,!0)}s.G(0,"planetSchemes")
-s=A.ft(r.h(0,"planetSpinDone"))
+s.cU("Bool",j,!0)}s=A.ft(r.h(0,"planetSpinDone"))
 k.p2=s===!0
 s=A.ft(r.h(0,"planetNightDone"))
 k.p3=s===!0
