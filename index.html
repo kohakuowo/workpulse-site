@@ -1,52 +1,15 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <!--
-    If you are serving your web app in a path other than the root, change the
-    href value below to reflect the base path you are serving from.
-
-    The path provided below has to start and end with a slash "/" in order for
-    it to work correctly.
-
-    For more details:
-    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
-
-    This is a placeholder for base href that will be replaced by the value of
-    the `--base-href` argument provided to `flutter build`.
-  -->
-  <base href="/workpulse-site/">
-
   <meta charset="UTF-8">
-  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="A new Flutter project.">
-
-  <!--
-    Uncomment the tag below to lay the app out underneath the parts of the
-    screen that the device obstructs, such as a display cutout, the rounded
-    corners of the screen, or a home indicator.
-
-    Without it, the browser keeps the app clear of them, and `SafeArea` and
-    `MediaQuery.paddingOf` report no padding. With it, the app covers the whole
-    screen, and it is up to the app to keep its own content out of the way,
-    which is what `SafeArea` is for.
-  -->
-  <!-- <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"> -->
-
-  <!-- iOS meta tags & icons -->
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="workpulse">
-  <link rel="apple-touch-icon" href="icons/Icon-192.png">
-
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" href="favicon.png"/>
-
-  <title>workpulse</title>
-  <link rel="manifest" href="manifest.json">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="WorkPulse - a gentle work buddy to release stress, log little joys, and take care of tomorrow you.">
+  <title>WorkPulse - Your Gentle Work Buddy</title>
+  <link rel="icon" type="image/png" href="favicon.png">
   <script>
   (function () {
     try {
-      var flag = 'wp_fresh_20261211e';
+      var flag = 'wp_landing_20261219';
       if (sessionStorage.getItem(flag)) return;
       sessionStorage.setItem(flag, '1');
       var reload = function () { try { location.reload(); } catch (e) {} };
@@ -65,16 +28,674 @@
     } catch (e) {}
   })();
   </script>
+  <style>
+    :root {
+      --blue: #1E4FA8;
+      --blue-deep: #163C82;
+      --purple: #8F76B8;
+      --pink: #E39DB8;
+      --ink: #1A2230;
+      --muted: #6B7789;
+      --surface: #FFFFFF;
+      --bg: #FBF9FC;
+      --line: #ECE8F3;
+      --shadow: 0 18px 50px rgba(30, 79, 168, 0.10);
+      --shadow-soft: 0 10px 30px rgba(30, 79, 168, 0.07);
+      --radius: 24px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft JhengHei", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* ---------- Ambient background ---------- */
+    .ambient {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(70px);
+      opacity: 0.5;
+    }
+    .orb-1 { width: 480px; height: 480px; top: -160px; left: -120px; background: #E7DCF5; }
+    .orb-2 { width: 420px; height: 420px; top: 120px; right: -140px; background: #FBE1EC; }
+    .orb-3 { width: 380px; height: 380px; top: 720px; left: 8%; background: #DDE8FA; }
+
+    /* ---------- Nav ---------- */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: saturate(140%) blur(14px);
+      background: rgba(251, 249, 252, 0.82);
+      border-bottom: 1px solid rgba(236, 232, 243, 0.9);
+    }
+    .nav {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      color: var(--blue);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      background: linear-gradient(135deg, var(--blue), var(--purple));
+      box-shadow: 0 6px 16px rgba(30, 79, 168, 0.25);
+    }
+    .nav-links { display: flex; gap: 28px; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--blue); }
+    .nav-actions { display: flex; align-items: center; gap: 14px; }
+
+    .lang {
+      display: inline-flex;
+      background: #F0ECF6;
+      border-radius: 12px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .lang button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .lang button.active {
+      background: #fff;
+      color: var(--blue);
+      box-shadow: 0 2px 8px rgba(30, 79, 168, 0.12);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      border: 0;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 13px 26px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.18s, box-shadow 0.18s, background 0.18s;
+      white-space: nowrap;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      color: #fff;
+      background: linear-gradient(135deg, var(--blue), #3568C4);
+      box-shadow: 0 10px 24px rgba(30, 79, 168, 0.28);
+    }
+    .btn-primary:hover { box-shadow: 0 14px 30px rgba(30, 79, 168, 0.36); }
+    .btn-sm { padding: 9px 18px; font-size: 13px; border-radius: 11px; }
+    .btn-ghost {
+      color: var(--blue);
+      background: #fff;
+      border: 1.5px solid var(--line);
+    }
+    .btn-ghost:hover { border-color: var(--blue); }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 84px 24px 90px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 2.4px;
+      color: var(--blue);
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: clamp(52px, 7vw, 82px);
+      line-height: 1.02;
+      letter-spacing: -3px;
+      font-weight: 850;
+      background: linear-gradient(135deg, var(--blue-deep), var(--purple));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 18px;
+    }
+    .hero-sub {
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 18px;
+      letter-spacing: -0.5px;
+    }
+    .hero-desc {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 500px;
+      margin-bottom: 34px;
+    }
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 40px; }
+    .hero-stats { display: flex; gap: 40px; }
+    .stat strong {
+      display: block;
+      font-size: 26px;
+      font-weight: 850;
+      color: var(--blue);
+      line-height: 1.1;
+    }
+    .stat span { font-size: 13px; color: var(--muted); font-weight: 600; }
+
+    .hero-visual { position: relative; display: flex; justify-content: center; align-items: center; min-height: 520px; }
+    .phone {
+      width: 290px;
+      background: #fff;
+      border-radius: 40px;
+      padding: 9px;
+      border: 1px solid #EDE9F4;
+      box-shadow: 0 30px 70px rgba(30, 79, 168, 0.22), 0 8px 20px rgba(30, 79, 168, 0.10);
+      transform: rotate(-3deg);
+      position: relative;
+      z-index: 2;
+    }
+    .phone img { width: 100%; display: block; border-radius: 32px; }
+    .float-card {
+      position: absolute;
+      background: #fff;
+      border-radius: 16px;
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      z-index: 3;
+      animation: floaty 5s ease-in-out infinite;
+    }
+    .float-1 { top: 70px; left: -10px; }
+    .float-2 { bottom: 90px; right: -18px; animation-delay: 1.2s; }
+    .float-emoji { font-size: 22px; }
+    .float-card small { display: block; color: var(--muted); font-size: 11px; font-weight: 600; }
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* ---------- Section shared ---------- */
+    section { scroll-margin-top: 80px; }
+    .section-head { text-align: center; max-width: 640px; margin: 0 auto 52px; }
+    .section-head .eyebrow { margin-bottom: 14px; }
+    .section-head h2 {
+      font-size: clamp(32px, 4.5vw, 46px);
+      letter-spacing: -1.5px;
+      font-weight: 850;
+      margin-bottom: 14px;
+    }
+    .section-head p { font-size: 17px; color: var(--muted); }
+
+    /* ---------- Features ---------- */
+    .features { max-width: 1180px; margin: 0 auto; padding: 60px 24px 90px; }
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .feature {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 30px 26px;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.22s, box-shadow 0.22s;
+    }
+    .feature:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+    .feature-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 15px;
+      display: grid;
+      place-items: center;
+      font-size: 26px;
+      margin-bottom: 20px;
+    }
+    .feature h3 { font-size: 19px; font-weight: 800; margin-bottom: 10px; }
+    .feature p { font-size: 14px; color: var(--muted); }
+    .fc-1 { background: linear-gradient(135deg, #DDE8FA, #EADFF5); }
+    .fc-2 { background: linear-gradient(135deg, #FBE4EC, #F6E1EE); }
+    .fc-3 { background: linear-gradient(135deg, #FCE7EC, #FBE9F3); }
+    .fc-4 { background: linear-gradient(135deg, #EADFF5, #F4E4F1); }
+    .fc-5 { background: linear-gradient(135deg, #E7DFF5, #DFE8FA); }
+    .fc-6 { background: linear-gradient(135deg, #FDE9E2, #FBE4EE); }
+
+    /* ---------- Screens ---------- */
+    .screens {
+      background: linear-gradient(180deg, #F6F2FB 0%, #FBF9FC 100%);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 90px 0;
+    }
+    .screens .section-head { padding: 0 24px; }
+    .screen-scroll {
+      display: flex;
+      gap: 26px;
+      overflow-x: auto;
+      padding: 10px 24px 30px;
+      max-width: 1180px;
+      margin: 0 auto;
+      scroll-snap-type: x mandatory;
+    }
+    .screen-scroll::-webkit-scrollbar { height: 8px; }
+    .screen-scroll::-webkit-scrollbar-thumb { background: #D8D0E6; border-radius: 8px; }
+    .screen-item { flex: 0 0 auto; scroll-snap-align: center; text-align: center; }
+    .screen-item .phone {
+      width: 230px;
+      transform: none;
+      margin: 0 auto 14px;
+      border-radius: 32px;
+      padding: 7px;
+    }
+    .screen-item .phone img { border-radius: 26px; }
+    .screen-item span { font-size: 13px; font-weight: 700; color: var(--muted); }
+
+    /* ---------- Tech ---------- */
+    .tech {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 90px 24px;
+    }
+    .tech-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .tech-card {
+      background: linear-gradient(160deg, var(--blue-deep), var(--blue));
+      color: #fff;
+      border-radius: 20px;
+      padding: 26px 22px;
+      box-shadow: var(--shadow);
+    }
+    .tech-card .t-icon { font-size: 28px; margin-bottom: 16px; }
+    .tech-card h3 { font-size: 17px; font-weight: 800; margin-bottom: 8px; }
+    .tech-card p { font-size: 13px; color: #D6E4F7; }
+
+    /* ---------- CTA ---------- */
+    .cta-wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px 90px; }
+    .cta {
+      background: linear-gradient(135deg, #EDE4F7 0%, #FBE4EE 55%, #E4ECFA 100%);
+      border-radius: 32px;
+      padding: 70px 40px;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+    }
+    .cta h2 { font-size: clamp(30px, 4vw, 44px); letter-spacing: -1.2px; margin-bottom: 14px; font-weight: 850; }
+    .cta p { font-size: 17px; color: var(--muted); margin-bottom: 30px; }
+    .cta .btn { font-size: 17px; padding: 16px 38px; }
+
+    /* ---------- Footer ---------- */
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 30px 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    footer .brand { justify-content: center; margin-bottom: 8px; font-size: 17px; }
+    footer a { color: var(--blue); text-decoration: none; font-weight: 700; }
+
+    /* ---------- Reveal ---------- */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.show { opacity: 1; transform: none; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; padding-top: 56px; gap: 40px; text-align: center; }
+      .hero-desc { margin-left: auto; margin-right: auto; }
+      .hero-btns, .hero-stats { justify-content: center; }
+      .feature-grid { grid-template-columns: repeat(2, 1fr); }
+      .tech-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 600px) {
+      .nav { padding: 12px 16px; }
+      .brand { font-size: 17px; }
+      .nav-actions .btn-sm { display: none; }
+      .hero { padding: 48px 18px 70px; }
+      .hero h1 { letter-spacing: -2px; }
+      .hero-stats { gap: 24px; }
+      .feature-grid, .tech-grid { grid-template-columns: 1fr; }
+      .cta { padding: 50px 22px; }
+      .float-1 { left: 8px; }
+      .float-2 { right: 8px; }
+      .float-card { font-size: 12px; padding: 10px 12px; }
+    }
+  </style>
 </head>
 <body>
-  <!--
-    You can customize the "flutter_bootstrap.js" script.
-    This is useful to provide a custom configuration to the Flutter loader
-    or to give the user feedback during the initialization process.
+  <div class="ambient">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
 
-    For more details:
-    * https://docs.flutter.dev/platform-integration/web/initialization
-  -->
-  <script src="flutter_bootstrap.js" async></script>
+  <header>
+    <nav class="nav">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark">🐾</span>
+        <span>WorkPulse</span>
+      </a>
+      <div class="nav-links">
+        <a href="#features" data-i18n="nav.features">Features</a>
+        <a href="#screens" data-i18n="nav.screens">Screens</a>
+        <a href="#tech" data-i18n="nav.tech">Technology</a>
+      </div>
+      <div class="nav-actions">
+        <div class="lang" role="group" aria-label="Language">
+          <button type="button" data-lang="zh-Hant">繁</button>
+          <button type="button" data-lang="zh-Hans">简</button>
+          <button type="button" data-lang="en" class="active">EN</button>
+        </div>
+        <a class="btn btn-primary btn-sm" href="./app/" data-i18n="nav.launch">Launch App</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow" data-i18n="hero.eyebrow">Course Project · Wellbeing App</span>
+        <h1>WorkPulse</h1>
+        <p class="hero-sub" data-i18n="hero.sub">Your Gentle Work Buddy</p>
+        <p class="hero-desc" data-i18n="hero.desc">A small space to release stress, log little joys, and take care of tomorrow you. Every tiny note is a step toward a lighter workday.</p>
+        <div class="hero-btns">
+          <a class="btn btn-primary" href="./app/">
+            <span data-i18n="hero.cta">Enter WorkPulse</span> <span>→</span>
+          </a>
+          <a class="btn btn-ghost" href="#screens" data-i18n="hero.secondary">See the screens</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><strong>6</strong><span data-i18n="hero.stat1">Small tools</span></div>
+          <div class="stat"><strong>3</strong><span data-i18n="hero.stat2">Languages</span></div>
+          <div class="stat"><strong>∞</strong><span data-i18n="hero.stat3">Cloud synced</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="phone"><img src="screens/home.png" alt="WorkPulse home screen"></div>
+        <div class="float-card float-1">
+          <span class="float-emoji">💧</span>
+          <div><span data-i18n="float.water">Water +250 ml</span><small data-i18n="float.waterSub">Hydration tracked</small></div>
+        </div>
+        <div class="float-card float-2">
+          <span class="float-emoji">🪵</span>
+          <div><span data-i18n="float.knock">Knock ×12</span><small data-i18n="float.knockSub">Stress relieved</small></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="features" id="features">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-i18n="features.eyebrow">What's Inside</span>
+        <h2 data-i18n="features.title">Six small tools, one calm place</h2>
+        <p data-i18n="features.desc">Everything is saved to your account. Come back any time and pick up where you left off.</p>
+      </div>
+      <div class="feature-grid">
+        <div class="feature reveal">
+          <div class="feature-icon fc-1">🌌</div>
+          <h3 data-i18n="f1.title">Your Planet</h3>
+          <p data-i18n="f1.desc">A living planet reflects your day. Water, wooden fish, shredding and recharge — four little actions, one home.</p>
+        </div>
+        <div class="feature reveal">
+          <div class="feature-icon fc-2">🗑️</div>
+          <h3 data-i18n="f2.title">Stress Shredder</h3>
+          <p data-i18n="f2.desc">Write what's bugging you on a card, tap to watch it disappear. Your own tags, plus a wooden fish to knock.</p>
+        </div>
+        <div class="feature reveal">
+          <div class="feature-icon fc-3">❤️</div>
+          <h3 data-i18n="f3.title">Recharge Station</h3>
+          <p data-i18n="f3.desc">Draw a random little joy, or build your own food & drink list. Today's small treats, all in one place.</p>
+        </div>
+        <div class="feature reveal">
+          <div class="feature-icon fc-4">📅</div>
+          <h3 data-i18n="f4.title">Wellbeing Calendar</h3>
+          <p data-i18n="f4.desc">Look back at every day: what you released, what you enjoyed, how much you drank. Your week at a glance.</p>
+        </div>
+        <div class="feature reveal">
+          <div class="feature-icon fc-5">⏱️</div>
+          <h3 data-i18n="f5.title">Focus Timer</h3>
+          <p data-i18n="f5.desc">A 25-minute work / 5-minute rest pomodoro, with notes and to-dos right beside it. Focus, gently.</p>
+        </div>
+        <div class="feature reveal">
+          <div class="feature-icon fc-6">📝</div>
+          <h3 data-i18n="f6.title">Memo & To-do</h3>
+          <p data-i18n="f6.desc">Write anything on your mind and tick things off as you go. A small corner that's entirely yours.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREENS -->
+    <section class="screens" id="screens">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-i18n="screens.eyebrow">A Closer Look</span>
+        <h2 data-i18n="screens.title">Made to feel easy</h2>
+        <p data-i18n="screens.desc">Soft colors, big buttons, no clutter. Here's how each screen feels in your hand.</p>
+      </div>
+      <div class="screen-scroll reveal">
+        <div class="screen-item"><div class="phone"><img src="screens/home.png" alt="Home"></div><span data-i18n="s1">Today · Home</span></div>
+        <div class="screen-item"><div class="phone"><img src="screens/shred.png" alt="Shred"></div><span data-i18n="s2">Stress Shredder</span></div>
+        <div class="screen-item"><div class="phone"><img src="screens/recharge.png" alt="Recharge"></div><span data-i18n="s3">Recharge Station</span></div>
+        <div class="screen-item"><div class="phone"><img src="screens/calendar.png" alt="Calendar"></div><span data-i18n="s4">Calendar</span></div>
+        <div class="screen-item"><div class="phone"><img src="screens/focus.png" alt="Focus"></div><span data-i18n="s5">Focus Timer</span></div>
+      </div>
+    </section>
+
+    <!-- TECH -->
+    <section class="tech" id="tech">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-i18n="tech.eyebrow">Built on Real Tech</span>
+        <h2 data-i18n="tech.title">More than a mockup</h2>
+        <p data-i18n="tech.desc">One Flutter codebase, a real cloud backend, and data that actually persists.</p>
+      </div>
+      <div class="tech-grid">
+        <div class="tech-card reveal">
+          <div class="t-icon">📱</div>
+          <h3 data-i18n="t1.title">Flutter</h3>
+          <p data-i18n="t1.desc">One codebase, smooth on web and mobile.</p>
+        </div>
+        <div class="tech-card reveal">
+          <div class="t-icon">☁️</div>
+          <h3 data-i18n="t2.title">Supabase</h3>
+          <p data-i18n="t2.desc">Email OTP sign-in, no password to forget.</p>
+        </div>
+        <div class="tech-card reveal">
+          <div class="t-icon">🔒</div>
+          <h3 data-i18n="t3.title">Row Level Security</h3>
+          <p data-i18n="t3.desc">Your data is yours and only yours.</p>
+        </div>
+        <div class="tech-card reveal">
+          <div class="t-icon">🌐</div>
+          <h3 data-i18n="t4.title">Three Languages</h3>
+          <p data-i18n="t4.desc">Traditional, Simplified Chinese and English.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <div class="cta-wrap">
+      <section class="cta reveal">
+        <h2 data-i18n="cta.title">Ready for a lighter workday?</h2>
+        <p data-i18n="cta.desc">Sign in with your email and make this little space yours.</p>
+        <a class="btn btn-primary" href="./app/">
+          <span data-i18n="cta.btn">Enter WorkPulse</span> <span>→</span>
+        </a>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <a class="brand" href="./index.html"><span class="brand-mark">🐾</span><span>WorkPulse</span></a>
+    <div data-i18n="footer.tagline">Your gentle work buddy · Release, refuel, reset.</div>
+    <div style="margin-top:8px">© 2026 WorkPulse</div>
+  </footer>
+
+  <script>
+    const I18N = {
+      en: {
+        "nav.features": "Features", "nav.screens": "Screens", "nav.tech": "Technology", "nav.launch": "Launch App",
+        "hero.eyebrow": "Course Project · Wellbeing App", "hero.sub": "Your Gentle Work Buddy",
+        "hero.desc": "A small space to release stress, log little joys, and take care of tomorrow you. Every tiny note is a step toward a lighter workday.",
+        "hero.cta": "Enter WorkPulse", "hero.secondary": "See the screens",
+        "hero.stat1": "Small tools", "hero.stat2": "Languages", "hero.stat3": "Cloud synced",
+        "float.water": "Water +250 ml", "float.waterSub": "Hydration tracked", "float.knock": "Knock ×12", "float.knockSub": "Stress relieved",
+        "features.eyebrow": "What's Inside", "features.title": "Six small tools, one calm place",
+        "features.desc": "Everything is saved to your account. Come back any time and pick up where you left off.",
+        "f1.title": "Your Planet", "f1.desc": "A living planet reflects your day. Water, wooden fish, shredding and recharge — four little actions, one home.",
+        "f2.title": "Stress Shredder", "f2.desc": "Write what's bugging you on a card, tap to watch it disappear. Your own tags, plus a wooden fish to knock.",
+        "f3.title": "Recharge Station", "f3.desc": "Draw a random little joy, or build your own food & drink list. Today's small treats, all in one place.",
+        "f4.title": "Wellbeing Calendar", "f4.desc": "Look back at every day: what you released, what you enjoyed, how much you drank. Your week at a glance.",
+        "f5.title": "Focus Timer", "f5.desc": "A 25-minute work / 5-minute rest pomodoro, with notes and to-dos right beside it. Focus, gently.",
+        "f6.title": "Memo & To-do", "f6.desc": "Write anything on your mind and tick things off as you go. A small corner that's entirely yours.",
+        "screens.eyebrow": "A Closer Look", "screens.title": "Made to feel easy", "screens.desc": "Soft colors, big buttons, no clutter. Here's how each screen feels in your hand.",
+        "s1": "Today · Home", "s2": "Stress Shredder", "s3": "Recharge Station", "s4": "Calendar", "s5": "Focus Timer",
+        "tech.eyebrow": "Built on Real Tech", "tech.title": "More than a mockup", "tech.desc": "One Flutter codebase, a real cloud backend, and data that actually persists.",
+        "t1.title": "Flutter", "t1.desc": "One codebase, smooth on web and mobile.",
+        "t2.title": "Supabase", "t2.desc": "Email OTP sign-in, no password to forget.",
+        "t3.title": "Row Level Security", "t3.desc": "Your data is yours and only yours.",
+        "t4.title": "Three Languages", "t4.desc": "Traditional, Simplified Chinese and English.",
+        "cta.title": "Ready for a lighter workday?", "cta.desc": "Sign in with your email and make this little space yours.", "cta.btn": "Enter WorkPulse",
+        "footer.tagline": "Your gentle work buddy · Release, refuel, reset."
+      },
+      "zh-Hans": {
+        "nav.features": "功能", "nav.screens": "界面", "nav.tech": "技术", "nav.launch": "进入系统",
+        "hero.eyebrow": "课程项目 · 身心健康应用", "hero.sub": "你温柔的工作伙伴",
+        "hero.desc": "一个小小的空间，放掉压力、记下小确幸，照顾明天的自己。每一条小记录，都是走向轻松工作日的一步。",
+        "hero.cta": "进入 WorkPulse", "hero.secondary": "看看界面",
+        "hero.stat1": "个小工具", "hero.stat2": "种语言", "hero.stat3": "云端同步",
+        "float.water": "喝水 +250 毫升", "float.waterSub": "记录每日饮水", "float.knock": "木鱼 ×12", "float.knockSub": "敲走压力",
+        "features.eyebrow": "有什么功能", "features.title": "六个小工具，一个安心角落",
+        "features.desc": "所有内容都存进你的账号，随时回来都能接着上次的进度。",
+        "f1.title": "你的星球", "f1.desc": "一颗鲜活的星球反映你的一天。喝水、木鱼、粉碎、续命——四个小动作，一个家。",
+        "f2.title": "压力粉碎机", "f2.desc": "把烦恼写在卡片上，轻点看它消失。自定义标签，还能敲敲木鱼。",
+        "f3.title": "续命补给站", "f3.desc": "随机抽一份小确幸，或自建吃喝清单。今天的小快乐，都在这里。",
+        "f4.title": "身心日历", "f4.desc": "回看每一天：放掉了什么、享受了什么、喝了多少水。一周状态一目了然。",
+        "f5.title": "专注计时", "f5.desc": "25 分钟工作、5 分钟休息的番茄钟，旁边就是备忘与待办。温柔地专注。",
+        "f6.title": "备忘与待办", "f6.desc": "想到什么随手写下来，逐项打勾完成。一个完全属于你的小角落。",
+        "screens.eyebrow": "近距离看看", "screens.title": "用起来很轻松", "screens.desc": "柔和的颜色、大大的按钮、没有杂乱元素。看看每个界面在手中的感觉。",
+        "s1": "今天 · 首页", "s2": "压力粉碎机", "s3": "续命补给站", "s4": "日历", "s5": "专注计时",
+        "tech.eyebrow": "真实技术打造", "tech.title": "不只是原型", "tech.desc": "一套 Flutter 代码、真实的云端后端，数据真的会保存下来。",
+        "t1.title": "Flutter", "t1.desc": "一套代码，网页和手机都流畅。",
+        "t2.title": "Supabase", "t2.desc": "邮箱验证码登录，不用记密码。",
+        "t3.title": "行级安全", "t3.desc": "你的数据只属于你自己。",
+        "t4.title": "三种语言", "t4.desc": "繁体、简体中文与英文。",
+        "cta.title": "准备好迎接轻松的一天了吗？", "cta.desc": "用邮箱登录，把这里变成你的小天地。", "cta.btn": "进入 WorkPulse",
+        "footer.tagline": "你温柔的工作伙伴 · 释放、补给、重启。"
+      },
+      "zh-Hant": {
+        "nav.features": "功能", "nav.screens": "介面", "nav.tech": "技術", "nav.launch": "進入系統",
+        "hero.eyebrow": "課程專案 · 身心健康應用", "hero.sub": "你溫柔的工作夥伴",
+        "hero.desc": "一個小小的空間，放掉壓力、記下小確幸，照顧明天的自己。每一則小紀錄，都是邁向輕鬆工作日的一步。",
+        "hero.cta": "進入 WorkPulse", "hero.secondary": "看看畫面",
+        "hero.stat1": "個小工具", "hero.stat2": "種語言", "hero.stat3": "雲端同步",
+        "float.water": "喝水 +250 毫升", "float.waterSub": "記錄每日飲水", "float.knock": "木魚 ×12", "float.knockSub": "敲走壓力",
+        "features.eyebrow": "有什麼功能", "features.title": "六個小工具，一個安心角落",
+        "features.desc": "所有內容都存進你的帳號，隨時回來都能接著上次的進度。",
+        "f1.title": "你的星球", "f1.desc": "一顆鮮活的星球反映你的一天。喝水、木魚、粉碎、續命——四個小動作，一個家。",
+        "f2.title": "壓力粉碎機", "f2.desc": "把煩惱寫在卡片上，輕點看它消失。自訂標籤，還能敲敲木魚。",
+        "f3.title": "續命補給站", "f3.desc": "隨機抽一份小確幸，或自訂吃喝清單。今天的小快樂，都在這裡。",
+        "f4.title": "身心日曆", "f4.desc": "回看每一天：放掉了什麼、享受了什麼、喝了多少水。一週狀態一目瞭然。",
+        "f5.title": "專注計時", "f5.desc": "25 分鐘工作、5 分鐘休息的番茄鐘，旁邊就是備忘與待辦。溫柔地專注。",
+        "f6.title": "備忘與待辦", "f6.desc": "想到什麼隨手寫下來，逐項打勾完成。一個完全屬於你的小角落。",
+        "screens.eyebrow": "近距離看看", "screens.title": "用起來很輕鬆", "screens.desc": "柔和的顏色、大大的按鈕、沒有雜亂元素。看看每個畫面在手上的感覺。",
+        "s1": "今天 · 首頁", "s2": "壓力粉碎機", "s3": "續命補給站", "s4": "日曆", "s5": "專注計時",
+        "tech.eyebrow": "真實技術打造的", "tech.title": "不只是原型", "tech.desc": "一套 Flutter 程式碼、真實的雲端後端，資料真的會保存下來。",
+        "t1.title": "Flutter", "t1.desc": "一套程式碼，網頁和手機都流暢。",
+        "t2.title": "Supabase", "t2.desc": "信箱驗證碼登入，不用記密碼。",
+        "t3.title": "欄位層級安全", "t3.desc": "你的資料只屬於你自己。",
+        "t4.title": "三種語言", "t4.desc": "繁體、簡體中文與英文。",
+        "cta.title": "準備好迎接輕鬆的一天了嗎？", "cta.desc": "用信箱登入，把這裡變成你的小天地。", "cta.btn": "進入 WorkPulse",
+        "footer.tagline": "你溫柔的工作夥伴 · 釋放、補給、重啟。"
+      }
+    };
+
+    function setLang(lang) {
+      const dict = I18N[lang] || I18N.en;
+      document.querySelectorAll('[data-i18n]').forEach(function (el) {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key] !== undefined) el.textContent = dict[key];
+      });
+      document.querySelectorAll('[data-lang]').forEach(function (b) {
+        b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+      });
+      document.documentElement.lang = lang === 'zh-Hans' ? 'zh-CN' : (lang === 'zh-Hant' ? 'zh-TW' : 'en');
+      try { localStorage.setItem('wp-landing-lang', lang); } catch (e) {}
+    }
+
+    document.querySelectorAll('[data-lang]').forEach(function (b) {
+      b.addEventListener('click', function () { setLang(b.getAttribute('data-lang')); });
+    });
+
+    let saved = null;
+    try { saved = localStorage.getItem('wp-landing-lang'); } catch (e) {}
+    setLang(saved && I18N[saved] ? saved : 'en');
+
+    // Scroll reveal
+    const observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) { entry.target.classList.add('show'); observer.unobserve(entry.target); }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(function (el) { observer.observe(el); });
+
+    // Fallback: never leave content hidden if the observer never fires
+    setTimeout(function () {
+      document.querySelectorAll('.reveal:not(.show)').forEach(function (el) { el.classList.add('show'); });
+    }, 1500);
+  </script>
 </body>
 </html>
