@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="WorkPulse - a gentle work buddy to release stress, log little joys, and take care of tomorrow you.">
+  <meta name="description" content="WorkPulse - a gentle companion to release stress, collect little joys, and take care of tomorrow you.">
   <title>WorkPulse - Your Gentle Work Buddy</title>
   <link rel="icon" type="image/png" href="favicon.png">
   <script>
@@ -30,17 +30,17 @@
   </script>
   <style>
     :root {
-      --blue: #1E4FA8;
-      --blue-deep: #163C82;
-      --purple: #8F76B8;
-      --pink: #E39DB8;
+      --blue: #7B4FB5;
+      --blue-deep: #5A2E8C;
+      --purple: #C96EA0;
+      --pink: #EBA0BE;
       --ink: #1A2230;
       --muted: #6B7789;
       --surface: #FFFFFF;
       --bg: #FBF9FC;
       --line: #ECE8F3;
-      --shadow: 0 18px 50px rgba(30, 79, 168, 0.10);
-      --shadow-soft: 0 10px 30px rgba(30, 79, 168, 0.07);
+      --shadow: 0 18px 50px rgba(123, 79, 181, 0.10);
+      --shadow-soft: 0 10px 30px rgba(123, 79, 181, 0.07);
       --radius: 24px;
     }
 
@@ -73,8 +73,8 @@
       opacity: 0.5;
     }
     .orb-1 { width: 480px; height: 480px; top: -160px; left: -120px; background: #E7DCF5; }
-    .orb-2 { width: 420px; height: 420px; top: 120px; right: -140px; background: #FBE1EC; }
-    .orb-3 { width: 380px; height: 380px; top: 720px; left: 8%; background: #DDE8FA; }
+    .orb-2 { width: 420px; height: 420px; top: 120px; right: -140px; background: #F7E0EE; }
+    .orb-3 { width: 380px; height: 380px; top: 720px; left: 8%; background: #EADDF6; }
 
     /* ---------- Nav ---------- */
     header {
@@ -113,7 +113,7 @@
       place-items: center;
       font-size: 18px;
       background: linear-gradient(135deg, var(--blue), var(--purple));
-      box-shadow: 0 6px 16px rgba(30, 79, 168, 0.25);
+      box-shadow: 0 6px 16px rgba(123, 79, 181, 0.25);
     }
     .nav-links { display: flex; gap: 28px; }
     .nav-links a {
@@ -147,7 +147,7 @@
     .lang button.active {
       background: #fff;
       color: var(--blue);
-      box-shadow: 0 2px 8px rgba(30, 79, 168, 0.12);
+      box-shadow: 0 2px 8px rgba(123, 79, 181, 0.12);
     }
 
     .btn {
@@ -168,10 +168,10 @@
     .btn:hover { transform: translateY(-2px); }
     .btn-primary {
       color: #fff;
-      background: linear-gradient(135deg, var(--blue), #3568C4);
-      box-shadow: 0 10px 24px rgba(30, 79, 168, 0.28);
+      background: linear-gradient(135deg, var(--blue), #9B62C9);
+      box-shadow: 0 10px 24px rgba(123, 79, 181, 0.28);
     }
-    .btn-primary:hover { box-shadow: 0 14px 30px rgba(30, 79, 168, 0.36); }
+    .btn-primary:hover { box-shadow: 0 14px 30px rgba(123, 79, 181, 0.36); }
     .btn-sm { padding: 9px 18px; font-size: 13px; border-radius: 11px; }
     .btn-ghost {
       color: var(--blue);
@@ -241,7 +241,7 @@
       border-radius: 40px;
       padding: 9px;
       border: 1px solid #EDE9F4;
-      box-shadow: 0 30px 70px rgba(30, 79, 168, 0.22), 0 8px 20px rgba(30, 79, 168, 0.10);
+      box-shadow: 0 30px 70px rgba(123, 79, 181, 0.22), 0 8px 20px rgba(123, 79, 181, 0.10);
       transform: rotate(-3deg);
       position: relative;
       z-index: 2;
@@ -309,11 +309,11 @@
     }
     .feature h3 { font-size: 19px; font-weight: 800; margin-bottom: 10px; }
     .feature p { font-size: 14px; color: var(--muted); }
-    .fc-1 { background: linear-gradient(135deg, #DDE8FA, #EADFF5); }
+    .fc-1 { background: linear-gradient(135deg, #EADDF6, #EADFF5); }
     .fc-2 { background: linear-gradient(135deg, #FBE4EC, #F6E1EE); }
     .fc-3 { background: linear-gradient(135deg, #FCE7EC, #FBE9F3); }
     .fc-4 { background: linear-gradient(135deg, #EADFF5, #F4E4F1); }
-    .fc-5 { background: linear-gradient(135deg, #E7DFF5, #DFE8FA); }
+    .fc-5 { background: linear-gradient(135deg, #E7DFF5, #EADDF6); }
     .fc-6 { background: linear-gradient(135deg, #FDE9E2, #FBE4EE); }
 
     /* ---------- Screens ---------- */
@@ -346,28 +346,10 @@
     .screen-item .phone img { border-radius: 26px; }
     .screen-item span { font-size: 13px; font-weight: 700; color: var(--muted); }
 
-    /* ---------- Tech ---------- */
-    .tech {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 90px 24px;
-    }
-    .tech-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
-    .tech-card {
-      background: linear-gradient(160deg, var(--blue-deep), var(--blue));
-      color: #fff;
-      border-radius: 20px;
-      padding: 26px 22px;
-      box-shadow: var(--shadow);
-    }
-    .tech-card .t-icon { font-size: 28px; margin-bottom: 16px; }
-    .tech-card h3 { font-size: 17px; font-weight: 800; margin-bottom: 8px; }
-    .tech-card p { font-size: 13px; color: #D6E4F7; }
-
     /* ---------- CTA ---------- */
     .cta-wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px 90px; }
     .cta {
-      background: linear-gradient(135deg, #EDE4F7 0%, #FBE4EE 55%, #E4ECFA 100%);
+      background: linear-gradient(135deg, #EDE4F7 0%, #FBE4EE 55%, #F3E2F0 100%);
       border-radius: 32px;
       padding: 70px 40px;
       text-align: center;
@@ -398,7 +380,6 @@
       .hero-desc { margin-left: auto; margin-right: auto; }
       .hero-btns, .hero-stats { justify-content: center; }
       .feature-grid { grid-template-columns: repeat(2, 1fr); }
-      .tech-grid { grid-template-columns: repeat(2, 1fr); }
       .nav-links { display: none; }
     }
     @media (max-width: 600px) {
@@ -408,7 +389,7 @@
       .hero { padding: 48px 18px 70px; }
       .hero h1 { letter-spacing: -2px; }
       .hero-stats { gap: 24px; }
-      .feature-grid, .tech-grid { grid-template-columns: 1fr; }
+      .feature-grid { grid-template-columns: 1fr; }
       .cta { padding: 50px 22px; }
       .float-1 { left: 8px; }
       .float-2 { right: 8px; }
@@ -432,7 +413,6 @@
       <div class="nav-links">
         <a href="#features" data-i18n="nav.features">Features</a>
         <a href="#screens" data-i18n="nav.screens">Screens</a>
-        <a href="#tech" data-i18n="nav.tech">Technology</a>
       </div>
       <div class="nav-actions">
         <div class="lang" role="group" aria-label="Language">
@@ -449,7 +429,7 @@
     <!-- HERO -->
     <section class="hero">
       <div class="hero-copy">
-        <span class="eyebrow" data-i18n="hero.eyebrow">Course Project · Wellbeing App</span>
+        <span class="eyebrow" data-i18n="hero.eyebrow">A Gentle Wellbeing Companion</span>
         <h1>WorkPulse</h1>
         <p class="hero-sub" data-i18n="hero.sub">Your Gentle Work Buddy</p>
         <p class="hero-desc" data-i18n="hero.desc">A small space to release stress, log little joys, and take care of tomorrow you. Every tiny note is a step toward a lighter workday.</p>
@@ -462,7 +442,7 @@
         <div class="hero-stats">
           <div class="stat"><strong>6</strong><span data-i18n="hero.stat1">Small tools</span></div>
           <div class="stat"><strong>3</strong><span data-i18n="hero.stat2">Languages</span></div>
-          <div class="stat"><strong>∞</strong><span data-i18n="hero.stat3">Cloud synced</span></div>
+          <div class="stat"><strong>∞</strong><span data-i18n="hero.stat3">Little joys</span></div>
         </div>
       </div>
       <div class="hero-visual">
@@ -535,37 +515,6 @@
       </div>
     </section>
 
-    <!-- TECH -->
-    <section class="tech" id="tech">
-      <div class="section-head reveal">
-        <span class="eyebrow" data-i18n="tech.eyebrow">Built on Real Tech</span>
-        <h2 data-i18n="tech.title">More than a mockup</h2>
-        <p data-i18n="tech.desc">One Flutter codebase, a real cloud backend, and data that actually persists.</p>
-      </div>
-      <div class="tech-grid">
-        <div class="tech-card reveal">
-          <div class="t-icon">📱</div>
-          <h3 data-i18n="t1.title">Flutter</h3>
-          <p data-i18n="t1.desc">One codebase, smooth on web and mobile.</p>
-        </div>
-        <div class="tech-card reveal">
-          <div class="t-icon">☁️</div>
-          <h3 data-i18n="t2.title">Supabase</h3>
-          <p data-i18n="t2.desc">Email OTP sign-in, no password to forget.</p>
-        </div>
-        <div class="tech-card reveal">
-          <div class="t-icon">🔒</div>
-          <h3 data-i18n="t3.title">Row Level Security</h3>
-          <p data-i18n="t3.desc">Your data is yours and only yours.</p>
-        </div>
-        <div class="tech-card reveal">
-          <div class="t-icon">🌐</div>
-          <h3 data-i18n="t4.title">Three Languages</h3>
-          <p data-i18n="t4.desc">Traditional, Simplified Chinese and English.</p>
-        </div>
-      </div>
-    </section>
-
     <!-- CTA -->
     <div class="cta-wrap">
       <section class="cta reveal">
@@ -587,12 +536,11 @@
   <script>
     const I18N = {
       en: {
-        "nav.features": "Features", "nav.screens": "Screens", "nav.tech": "Technology", "nav.launch": "Launch App",
-        "hero.eyebrow": "Course Project · Wellbeing App", "hero.sub": "Your Gentle Work Buddy",
+        "nav.features": "Features", "nav.screens": "Screens", "nav.launch": "Launch App",
+        "hero.eyebrow": "A Gentle Wellbeing Companion", "hero.sub": "Your Gentle Work Buddy",
         "hero.desc": "A small space to release stress, log little joys, and take care of tomorrow you. Every tiny note is a step toward a lighter workday.",
         "hero.cta": "Enter WorkPulse", "hero.secondary": "See the screens",
-        "hero.stat1": "Small tools", "hero.stat2": "Languages", "hero.stat3": "Cloud synced",
-        "float.water": "Water +250 ml", "float.waterSub": "Hydration tracked", "float.knock": "Knock ×12", "float.knockSub": "Stress relieved",
+        "hero.stat1": "Small tools", "hero.stat2": "Languages", "hero.stat3": "Little joys", "float.water": "Water +250 ml", "float.waterSub": "Hydration tracked", "float.knock": "Knock ×12", "float.knockSub": "Stress relieved",
         "features.eyebrow": "What's Inside", "features.title": "Six small tools, one calm place",
         "features.desc": "Everything is saved to your account. Come back any time and pick up where you left off.",
         "f1.title": "Your Planet", "f1.desc": "A living planet reflects your day. Water, wooden fish, shredding and recharge — four little actions, one home.",
@@ -603,21 +551,15 @@
         "f6.title": "Memo & To-do", "f6.desc": "Write anything on your mind and tick things off as you go. A small corner that's entirely yours.",
         "screens.eyebrow": "A Closer Look", "screens.title": "Made to feel easy", "screens.desc": "Soft colors, big buttons, no clutter. Here's how each screen feels in your hand.",
         "s1": "Today · Home", "s2": "Stress Shredder", "s3": "Recharge Station", "s4": "Calendar", "s5": "Focus Timer",
-        "tech.eyebrow": "Built on Real Tech", "tech.title": "More than a mockup", "tech.desc": "One Flutter codebase, a real cloud backend, and data that actually persists.",
-        "t1.title": "Flutter", "t1.desc": "One codebase, smooth on web and mobile.",
-        "t2.title": "Supabase", "t2.desc": "Email OTP sign-in, no password to forget.",
-        "t3.title": "Row Level Security", "t3.desc": "Your data is yours and only yours.",
-        "t4.title": "Three Languages", "t4.desc": "Traditional, Simplified Chinese and English.",
         "cta.title": "Ready for a lighter workday?", "cta.desc": "Sign in with your email and make this little space yours.", "cta.btn": "Enter WorkPulse",
         "footer.tagline": "Your gentle work buddy · Release, refuel, reset."
       },
       "zh-Hans": {
-        "nav.features": "功能", "nav.screens": "界面", "nav.tech": "技术", "nav.launch": "进入系统",
-        "hero.eyebrow": "课程项目 · 身心健康应用", "hero.sub": "你温柔的工作伙伴",
+        "nav.features": "功能", "nav.screens": "界面", "nav.launch": "进入系统",
+        "hero.eyebrow": "温柔的身心陪伴", "hero.sub": "你温柔的工作伙伴",
         "hero.desc": "一个小小的空间，放掉压力、记下小确幸，照顾明天的自己。每一条小记录，都是走向轻松工作日的一步。",
         "hero.cta": "进入 WorkPulse", "hero.secondary": "看看界面",
-        "hero.stat1": "个小工具", "hero.stat2": "种语言", "hero.stat3": "云端同步",
-        "float.water": "喝水 +250 毫升", "float.waterSub": "记录每日饮水", "float.knock": "木鱼 ×12", "float.knockSub": "敲走压力",
+        "hero.stat1": "个小工具", "hero.stat2": "种语言", "hero.stat3": "份小确幸", "float.water": "喝水 +250 毫升", "float.waterSub": "记录每日饮水", "float.knock": "木鱼 ×12", "float.knockSub": "敲走压力",
         "features.eyebrow": "有什么功能", "features.title": "六个小工具，一个安心角落",
         "features.desc": "所有内容都存进你的账号，随时回来都能接着上次的进度。",
         "f1.title": "你的星球", "f1.desc": "一颗鲜活的星球反映你的一天。喝水、木鱼、粉碎、续命——四个小动作，一个家。",
@@ -628,21 +570,15 @@
         "f6.title": "备忘与待办", "f6.desc": "想到什么随手写下来，逐项打勾完成。一个完全属于你的小角落。",
         "screens.eyebrow": "近距离看看", "screens.title": "用起来很轻松", "screens.desc": "柔和的颜色、大大的按钮、没有杂乱元素。看看每个界面在手中的感觉。",
         "s1": "今天 · 首页", "s2": "压力粉碎机", "s3": "续命补给站", "s4": "日历", "s5": "专注计时",
-        "tech.eyebrow": "真实技术打造", "tech.title": "不只是原型", "tech.desc": "一套 Flutter 代码、真实的云端后端，数据真的会保存下来。",
-        "t1.title": "Flutter", "t1.desc": "一套代码，网页和手机都流畅。",
-        "t2.title": "Supabase", "t2.desc": "邮箱验证码登录，不用记密码。",
-        "t3.title": "行级安全", "t3.desc": "你的数据只属于你自己。",
-        "t4.title": "三种语言", "t4.desc": "繁体、简体中文与英文。",
         "cta.title": "准备好迎接轻松的一天了吗？", "cta.desc": "用邮箱登录，把这里变成你的小天地。", "cta.btn": "进入 WorkPulse",
         "footer.tagline": "你温柔的工作伙伴 · 释放、补给、重启。"
       },
       "zh-Hant": {
-        "nav.features": "功能", "nav.screens": "介面", "nav.tech": "技術", "nav.launch": "進入系統",
-        "hero.eyebrow": "課程專案 · 身心健康應用", "hero.sub": "你溫柔的工作夥伴",
+        "nav.features": "功能", "nav.screens": "介面", "nav.launch": "進入系統",
+        "hero.eyebrow": "溫柔的身心陪伴", "hero.sub": "你溫柔的工作夥伴",
         "hero.desc": "一個小小的空間，放掉壓力、記下小確幸，照顧明天的自己。每一則小紀錄，都是邁向輕鬆工作日的一步。",
         "hero.cta": "進入 WorkPulse", "hero.secondary": "看看畫面",
-        "hero.stat1": "個小工具", "hero.stat2": "種語言", "hero.stat3": "雲端同步",
-        "float.water": "喝水 +250 毫升", "float.waterSub": "記錄每日飲水", "float.knock": "木魚 ×12", "float.knockSub": "敲走壓力",
+        "hero.stat1": "個小工具", "hero.stat2": "種語言", "hero.stat3": "份小確幸", "float.water": "喝水 +250 毫升", "float.waterSub": "記錄每日飲水", "float.knock": "木魚 ×12", "float.knockSub": "敲走壓力",
         "features.eyebrow": "有什麼功能", "features.title": "六個小工具，一個安心角落",
         "features.desc": "所有內容都存進你的帳號，隨時回來都能接著上次的進度。",
         "f1.title": "你的星球", "f1.desc": "一顆鮮活的星球反映你的一天。喝水、木魚、粉碎、續命——四個小動作，一個家。",
@@ -653,11 +589,6 @@
         "f6.title": "備忘與待辦", "f6.desc": "想到什麼隨手寫下來，逐項打勾完成。一個完全屬於你的小角落。",
         "screens.eyebrow": "近距離看看", "screens.title": "用起來很輕鬆", "screens.desc": "柔和的顏色、大大的按鈕、沒有雜亂元素。看看每個畫面在手上的感覺。",
         "s1": "今天 · 首頁", "s2": "壓力粉碎機", "s3": "續命補給站", "s4": "日曆", "s5": "專注計時",
-        "tech.eyebrow": "真實技術打造的", "tech.title": "不只是原型", "tech.desc": "一套 Flutter 程式碼、真實的雲端後端，資料真的會保存下來。",
-        "t1.title": "Flutter", "t1.desc": "一套程式碼，網頁和手機都流暢。",
-        "t2.title": "Supabase", "t2.desc": "信箱驗證碼登入，不用記密碼。",
-        "t3.title": "欄位層級安全", "t3.desc": "你的資料只屬於你自己。",
-        "t4.title": "三種語言", "t4.desc": "繁體、簡體中文與英文。",
         "cta.title": "準備好迎接輕鬆的一天了嗎？", "cta.desc": "用信箱登入，把這裡變成你的小天地。", "cta.btn": "進入 WorkPulse",
         "footer.tagline": "你溫柔的工作夥伴 · 釋放、補給、重啟。"
       }
