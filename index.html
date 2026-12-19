@@ -9,7 +9,7 @@
   <script>
   (function () {
     try {
-      var flag = 'wp_landing_20261219_no_badge';
+      var flag = 'wp_landing_20261219_story_sections';
       if (sessionStorage.getItem(flag)) return;
       sessionStorage.setItem(flag, '1');
       var reload = function () { try { location.reload(); } catch (e) {} };
@@ -306,6 +306,101 @@
     }
     .section-head p { font-size: 17px; color: var(--muted); }
 
+    /* ---------- Why ---------- */
+    .why {
+      padding: 100px 0;
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .why-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 70px;
+      align-items: center;
+    }
+    .why-copy h2 {
+      font-size: clamp(32px, 4.5vw, 46px);
+      letter-spacing: -1.5px;
+      font-weight: 850;
+      margin-bottom: 20px;
+    }
+    .why-lead { font-size: 17px; color: var(--muted); margin-bottom: 24px; }
+    .why-quote {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--blue);
+      padding-left: 18px;
+      border-left: 3px solid var(--purple);
+    }
+    .why-points { display: grid; gap: 18px; }
+    .why-point {
+      display: flex;
+      gap: 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-soft);
+    }
+    .why-num {
+      font-size: 13px;
+      font-weight: 850;
+      letter-spacing: 1px;
+      color: var(--purple);
+      padding-top: 4px;
+    }
+    .why-point h3 { font-size: 17px; font-weight: 800; margin-bottom: 6px; }
+    .why-point p { font-size: 14px; color: var(--muted); }
+
+    /* ---------- Planet concept ---------- */
+    .planet-concept {
+      padding: 90px 0;
+      background: linear-gradient(180deg, #FBF9FC 0%, #F6F2FB 100%);
+    }
+    .planet-concept .section-head { padding: 0 24px; }
+    .outline-grid {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .outline-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.22s, box-shadow 0.22s;
+    }
+    .outline-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+    .outline-index {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 850;
+      letter-spacing: 1.5px;
+      color: var(--purple);
+      margin-bottom: 14px;
+    }
+    .outline-card h3 { font-size: 18px; font-weight: 800; margin-bottom: 10px; }
+    .outline-card p { font-size: 14px; color: var(--muted); }
+    .planet-note {
+      max-width: 1132px;
+      margin: 26px auto 0;
+      padding: 20px 24px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: var(--shadow-soft);
+      font-size: 15px;
+      color: var(--muted);
+    }
+
     /* ---------- Features ---------- */
     .features { max-width: 1180px; margin: 0 auto; padding: 60px 24px 90px; }
     .feature-grid {
@@ -429,6 +524,8 @@
       .hero-desc { margin-left: auto; margin-right: auto; }
       .hero-btns, .hero-stats { justify-content: center; }
       .feature-grid { grid-template-columns: repeat(2, 1fr); }
+      .why-inner { grid-template-columns: 1fr; gap: 36px; }
+      .outline-grid { grid-template-columns: repeat(2, 1fr); }
       .nav-links { display: none; }
     }
     @media (max-width: 600px) {
@@ -439,6 +536,11 @@
       .hero h1 { letter-spacing: -2px; }
       .hero-stats { gap: 24px; }
       .feature-grid { grid-template-columns: 1fr; }
+      .why { padding: 70px 0; }
+      .why-inner { padding: 0 18px; }
+      .outline-grid { grid-template-columns: 1fr; padding: 0 18px; }
+      .planet-concept { padding: 70px 0; }
+      .planet-note { margin: 20px 18px 0; }
       .cta { padding: 50px 22px; }
       .film { padding: 60px 0; }
       .film-frame { padding: 0 16px; }
@@ -462,6 +564,8 @@
         <img class="logo-img" src="workpulse_logo.png" alt="WorkPulse">
       </a>
       <div class="nav-links">
+        <a href="#why" data-i18n="nav.why">Why</a>
+        <a href="#planet" data-i18n="nav.planet">Planet</a>
         <a href="#features" data-i18n="nav.features">Features</a>
         <a href="#screens" data-i18n="nav.screens">Screens</a>
         <a href="#film" data-i18n="nav.film">Film</a>
@@ -512,6 +616,90 @@
           <div><span data-i18n="float.knock">Knock ×12</span><small data-i18n="float.knockSub">Stress relieved</small></div>
         </div>
       </div>
+    </section>
+
+    <!-- WHY -->
+    <section class="why" id="why">
+      <div class="why-inner">
+        <div class="why-copy reveal">
+          <span class="eyebrow" data-i18n="why.eyebrow">WHY WORKPULSE</span>
+          <h2 data-i18n="why.title">I wanted a gentler place to land.</h2>
+          <p class="why-lead" data-i18n="why.lead">Workdays are full of tiny pressures. Most wellbeing apps ask for more discipline, more logging, more streaks. I wanted the opposite: a small space that meets you as you are, where one tap is enough and nothing is a test.</p>
+          <p class="why-quote" data-i18n="why.quote">“A workday should not cost you your little joys.”</p>
+        </div>
+        <div class="why-points">
+          <div class="why-point reveal">
+            <span class="why-num">01</span>
+            <div>
+              <h3 data-i18n="why.p1t">Care should feel light, not like homework</h3>
+              <p data-i18n="why.p1">Drink water, knock the wooden fish, shred a worry, collect a treat. Big buttons, soft sounds, no forms to fill in before you feel better.</p>
+            </div>
+          </div>
+          <div class="why-point reveal">
+            <span class="why-num">02</span>
+            <div>
+              <h3 data-i18n="why.p2t">Emotions need an exit, not just a record</h3>
+              <p data-i18n="why.p2">Write the annoyance on a card and watch it disappear. Draw a random little joy and keep it. The planet changes with what you actually did, not what you promised yourself.</p>
+            </div>
+          </div>
+          <div class="why-point reveal">
+            <span class="why-num">03</span>
+            <div>
+              <h3 data-i18n="why.p3t">Showing up should be noticed, not scored</h3>
+              <p data-i18n="why.p3">No punishment for a missed day. Come back and the weather, the flowers and the little animals are still there — quietly showing how far you've come.</p>
+            </div>
+          </div>
+          <div class="why-point reveal">
+            <span class="why-num">04</span>
+            <div>
+              <h3 data-i18n="why.p4t">Feeling at home can be a language</h3>
+              <p data-i18n="why.p4">Traditional Chinese, Simplified Chinese and English, so the words that comfort you are always in the language you think in.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLANET CONCEPT -->
+    <section class="planet-concept" id="planet">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-i18n="planet.eyebrow">THE PLANET CONCEPT</span>
+        <h2 data-i18n="planet.title">Your day, as a small living world</h2>
+        <p data-i18n="planet.desc">The planet is the home screen. Everything on it comes from records you already make — there is nothing extra to log.</p>
+      </div>
+      <div class="outline-grid">
+        <article class="outline-card reveal">
+          <span class="outline-index">01</span>
+          <h3 data-i18n="planet.o1t">A world with your name on it</h3>
+          <p data-i18n="planet.o1">Choose the name, subtitle, code and one of four landscapes — rose mist, cream fields, mint isles or aurora ice. The coordinates stay stable, so it always feels like yours.</p>
+        </article>
+        <article class="outline-card reveal">
+          <span class="outline-index">02</span>
+          <h3 data-i18n="planet.o2t">Four actions live on the surface</h3>
+          <p data-i18n="planet.o2">Water, wooden fish, shredding and recharge are pinned to fixed latitudes and longitudes. Drag left or right and the icons ride the sphere, disappearing around the back. Everything placed on the sphere keeps clear of those four spots.</p>
+        </article>
+        <article class="outline-card reveal">
+          <span class="outline-index">03</span>
+          <h3 data-i18n="planet.o3t">Today's mood becomes weather</h3>
+          <p data-i18n="planet.o3">Smashes shape the sky, cold and hot drinks set the temperature, water fills the lakes, and wooden-fish taps add calm and light. Together they become one line: today's vibe.</p>
+        </article>
+        <article class="outline-card reveal">
+          <span class="outline-index">04</span>
+          <h3 data-i18n="planet.o4t">A backpack that grows slowly</h3>
+          <p data-i18n="planet.o4">Five kinds of decor — flowers, animals, buildings, sky and wonders. Flowers carpet the globe one at a time; animals wander on their own; buildings can stack. Every item unlocks through ordinary use, never a grind.</p>
+        </article>
+        <article class="outline-card reveal">
+          <span class="outline-index">05</span>
+          <h3 data-i18n="planet.o5t">Little secrets for the curious</h3>
+          <p data-i18n="planet.o5">Spin the globe a full turn, open it between 22:00 and 05:00, or complete water + taps + smashes in one day. A sleeping paw, a rainbow and a few small surprises wait on the far side.</p>
+        </article>
+        <article class="outline-card reveal">
+          <span class="outline-index">06</span>
+          <h3 data-i18n="planet.o6t">One small story, three steps</h3>
+          <p data-i18n="planet.o6">Shred the stress, feed the revived planet, then rinse it with clear spring water. The story lives beside the globe — open it whenever you need to remember why you started.</p>
+        </article>
+      </div>
+      <p class="planet-note reveal" data-i18n="planet.note">The numbers are a mirror, not a score. Nothing is ranked, nothing is lost — the planet simply remembers how you took care of yourself.</p>
     </section>
 
     <!-- FEATURES -->
@@ -607,11 +795,26 @@
   <script>
     const I18N = {
       en: {
-        "nav.features": "Features", "nav.screens": "Screens", "nav.film": "Film", "nav.launch": "Launch App",
+        "nav.why": "Why", "nav.planet": "Planet", "nav.features": "Features", "nav.screens": "Screens", "nav.film": "Film", "nav.launch": "Launch App",
         "hero.eyebrow": "A Gentle Wellbeing Companion", "hero.sub": "Your Gentle Work Buddy",
         "hero.desc": "A small space to release stress, log little joys, and take care of tomorrow you. Every tiny note is a step toward a lighter workday.",
         "hero.cta": "Enter WorkPulse", "hero.secondary": "See the screens",
         "hero.stat1": "Small tools", "hero.stat2": "Languages", "hero.stat3": "Little joys", "float.water": "Water +250 ml", "float.waterSub": "Hydration tracked", "float.knock": "Knock ×12", "float.knockSub": "Stress relieved",
+        "why.eyebrow": "WHY WORKPULSE", "why.title": "I wanted a gentler place to land.",
+        "why.lead": "Workdays are full of tiny pressures. Most wellbeing apps ask for more discipline, more logging, more streaks. I wanted the opposite: a small space that meets you as you are, where one tap is enough and nothing is a test.",
+        "why.quote": "\u201cA workday should not cost you your little joys.\u201d",
+        "why.p1t": "Care should feel light, not like homework", "why.p1": "Drink water, knock the wooden fish, shred a worry, collect a treat. Big buttons, soft sounds, no forms to fill in before you feel better.",
+        "why.p2t": "Emotions need an exit, not just a record", "why.p2": "Write the annoyance on a card and watch it disappear. Draw a random little joy and keep it. The planet changes with what you actually did, not what you promised yourself.",
+        "why.p3t": "Showing up should be noticed, not scored", "why.p3": "No punishment for a missed day. Come back and the weather, the flowers and the little animals are still there — quietly showing how far you've come.",
+        "why.p4t": "Feeling at home can be a language", "why.p4": "Traditional Chinese, Simplified Chinese and English, so the words that comfort you are always in the language you think in.",
+        "planet.eyebrow": "THE PLANET CONCEPT", "planet.title": "Your day, as a small living world", "planet.desc": "The planet is the home screen. Everything on it comes from records you already make — there is nothing extra to log.",
+        "planet.o1t": "A world with your name on it", "planet.o1": "Choose the name, subtitle, code and one of four landscapes — rose mist, cream fields, mint isles or aurora ice. The coordinates stay stable, so it always feels like yours.",
+        "planet.o2t": "Four actions live on the surface", "planet.o2": "Water, wooden fish, shredding and recharge are pinned to fixed latitudes and longitudes. Drag left or right and the icons ride the sphere, disappearing around the back. Everything placed on the sphere keeps clear of those four spots.",
+        "planet.o3t": "Today's mood becomes weather", "planet.o3": "Smashes shape the sky, cold and hot drinks set the temperature, water fills the lakes, and wooden-fish taps add calm and light. Together they become one line: today's vibe.",
+        "planet.o4t": "A backpack that grows slowly", "planet.o4": "Five kinds of decor — flowers, animals, buildings, sky and wonders. Flowers carpet the globe one at a time; animals wander on their own; buildings can stack. Every item unlocks through ordinary use, never a grind.",
+        "planet.o5t": "Little secrets for the curious", "planet.o5": "Spin the globe a full turn, open it between 22:00 and 05:00, or complete water + taps + smashes in one day. A sleeping paw, a rainbow and a few small surprises wait on the far side.",
+        "planet.o6t": "One small story, three steps", "planet.o6": "Shred the stress, feed the revived planet, then rinse it with clear spring water. The story lives beside the globe — open it whenever you need to remember why you started.",
+        "planet.note": "The numbers are a mirror, not a score. Nothing is ranked, nothing is lost — the planet simply remembers how you took care of yourself.",
         "features.eyebrow": "What's Inside", "features.title": "Six small tools, one calm place",
         "features.desc": "Everything is saved to your account. Come back any time and pick up where you left off.",
         "f1.title": "Your Planet", "f1.desc": "A living planet reflects your day. Water, wooden fish, shredding and recharge — four little actions, one home.",
@@ -627,11 +830,26 @@
         "footer.tagline": "Your gentle work buddy · Release, refuel, reset."
       },
       "zh-Hans": {
-        "nav.features": "功能", "nav.screens": "界面", "nav.film": "影片", "nav.launch": "进入系统",
+        "nav.why": "初衷", "nav.planet": "星球", "nav.features": "功能", "nav.screens": "界面", "nav.film": "影片", "nav.launch": "进入系统",
         "hero.eyebrow": "温柔的身心陪伴", "hero.sub": "你温柔的工作伙伴",
         "hero.desc": "一个小小的空间，放掉压力、记下小确幸，照顾明天的自己。每一条小记录，都是走向轻松工作日的一步。",
         "hero.cta": "进入 WorkPulse", "hero.secondary": "看看界面",
         "hero.stat1": "个小工具", "hero.stat2": "种语言", "hero.stat3": "份小确幸", "float.water": "喝水 +250 毫升", "float.waterSub": "记录每日饮水", "float.knock": "木鱼 ×12", "float.knockSub": "敲走压力",
+        "why.eyebrow": "为什么做 WORKPULSE", "why.title": "我想要一个可以更温柔落脚的地方。",
+        "why.lead": "工作日里有很多细小的消耗。大多数健康工具却在要求更多自律、更多打卡、更多连续天数。我想要相反的东西：一个小空间，接纳你现在的样子；轻轻一按就够了，任何事情都不是考试。",
+        "why.quote": "“工作不该把小确幸也一并拿走。”",
+        "why.p1t": "照顾自己，应该很轻，不像作业", "why.p1": "喝水、敲木鱼、粉碎烦恼、抽一份小确幸。大大的按钮、柔和的声音，不需要先填一堆表单才能好受一点。",
+        "why.p2t": "情绪需要出口，不只是记录", "why.p2": "把烦恼写在卡片上，看它消失；随机抽一份小快乐，把它收好。星球的变化来自你真正做过的事，而不是你答应自己要做的事。",
+        "why.p3t": "出现就该被看见，而不是被打分", "why.p3": "漏掉一天不会受罚。回来时，天气、花和小动物都还在，只是安静地告诉你已经走了多远。",
+        "why.p4t": "安心，也是一种语言", "why.p4": "繁中、简中、English 三种语言，让安慰你的话，永远是你习惯思考的语言。",
+        "planet.eyebrow": "星球概念", "planet.title": "把你的一天，变成一颗小小的活星球", "planet.desc": "星球就是首页。上面的一切都来自你本来就有的记录，不需要额外再打卡。",
+        "planet.o1t": "一颗写着你名字的世界", "planet.o1": "给星球取名字、写副标题和代号，再选一种地貌——粉紫云雾、奶油原野、薄荷海岛或极光冰原。坐标固定下来，它就一直是你的。",
+        "planet.o2t": "四个动作长在球面上", "planet.o2": "喝水、木鱼、粉碎、续命被固定在球体的经纬上。左右拖动时，图标跟着表面一起转，转到背面就看不见；放在球上的任何装饰都会自动避开它们。",
+        "planet.o3t": "今天的心情变成天气", "planet.o3": "粉碎次数决定天空，冷饮热饮决定温度，喝水填满湖泊，木鱼带来平静与光点。最后汇成一句话：今日气场。",
+        "planet.o4t": "慢慢长大的背包", "planet.o4": "五类装饰——花、动物、建筑、天空、奇景。花一次只铺一种，动物会自己慢慢走，建筑可以叠放。每一件都靠日常使用解锁，不用刻意刷。",
+        "planet.o5t": "留给好奇的人的小秘密", "planet.o5": "把星球转满一圈、在 22:00–05:00 之间打开、或者同一天完成喝水＋木鱼＋粉碎，背面会等着一只睡着的爪印、彩虹和几份小惊喜。",
+        "planet.o6t": "一个小故事，三步走完", "planet.o6": "把压力粉碎、喂饱苏醒的星球，再用清澈的泉水冲一冲。故事就在星球旁边，想起来为什么开始时，随时可以打开。",
+        "planet.note": "数字是一面镜子，不是分数。没有排名，也不会清零——星球只是记得你怎样照顾了自己。",
         "features.eyebrow": "有什么功能", "features.title": "六个小工具，一个安心角落",
         "features.desc": "所有内容都存进你的账号，随时回来都能接着上次的进度。",
         "f1.title": "你的星球", "f1.desc": "一颗鲜活的星球反映你的一天。喝水、木鱼、粉碎、续命——四个小动作，一个家。",
@@ -647,11 +865,26 @@
         "footer.tagline": "你温柔的工作伙伴 · 释放、补给、重启。"
       },
       "zh-Hant": {
-        "nav.features": "功能", "nav.screens": "介面", "nav.film": "影片", "nav.launch": "進入系統",
+        "nav.why": "初衷", "nav.planet": "星球", "nav.features": "功能", "nav.screens": "介面", "nav.film": "影片", "nav.launch": "進入系統",
         "hero.eyebrow": "溫柔的身心陪伴", "hero.sub": "你溫柔的工作夥伴",
         "hero.desc": "一個小小的空間，放掉壓力、記下小確幸，照顧明天的自己。每一則小紀錄，都是邁向輕鬆工作日的一步。",
         "hero.cta": "進入 WorkPulse", "hero.secondary": "看看畫面",
         "hero.stat1": "個小工具", "hero.stat2": "種語言", "hero.stat3": "份小確幸", "float.water": "喝水 +250 毫升", "float.waterSub": "記錄每日飲水", "float.knock": "木魚 ×12", "float.knockSub": "敲走壓力",
+        "why.eyebrow": "為什麼做 WORKPULSE", "why.title": "我想要一個可以更溫柔落腳的地方。",
+        "why.lead": "工作日裡有很多細小的消耗。大多數健康工具卻在要求更多自律、更多打卡、更多連續天數。我想要相反的東西：一個小空間，接納你現在的樣子；輕輕一按就夠了，任何事情都不是考試。",
+        "why.quote": "“工作不該把小確幸也一併拿走。”",
+        "why.p1t": "照顧自己，應該很輕，不像作業", "why.p1": "喝水、敲木魚、粉碎煩惱、抽一份小確幸。大大的按鈕、柔和的聲音，不需要先填一堆表單才能好受一點。",
+        "why.p2t": "情緒需要出口，不只是記錄", "why.p2": "把煩惱寫在卡片上，看它消失；隨機抽一份小快樂，把它收好。星球的變化來自你真正做過的事，而不是你答應自己要做的事。",
+        "why.p3t": "出現就該被看見，而不是被打分", "why.p3": "漏掉一天不會受罰。回來時，天氣、花和小動物都還在，只是安靜地告訴你已經走了多遠。",
+        "why.p4t": "安心，也是一種語言", "why.p4": "繁中、簡中、English 三種語言，讓安慰你的話，永遠是你習慣思考的語言。",
+        "planet.eyebrow": "星球概念", "planet.title": "把你的一天，變成一顆小小的活星球", "planet.desc": "星球就是首頁。上面的一切都來自你本來就有的紀錄，不需要額外再打卡。",
+        "planet.o1t": "一顆寫著你名字的世界", "planet.o1": "為星球取名字、寫副標題和代號，再選一種地貌——粉紫雲霧、奶油原野、薄荷海島或極光冰原。座標固定下來，它就一直是你的。",
+        "planet.o2t": "四個動作長在球面上", "planet.o2": "喝水、木魚、粉碎、續命被固定在球體的經緯上。左右拖動時，圖示跟著表面一起轉，轉到背面就看不到；放在球上的任何裝飾都會自動避開它們。",
+        "planet.o3t": "今天的心情變成天氣", "planet.o3": "粉碎次數決定天空，冷飲熱飲決定溫度，喝水填滿湖泊，木魚帶來平靜與光點。最後匯成一句話：今日氣場。",
+        "planet.o4t": "慢慢長大的背包", "planet.o4": "五類裝飾——花、動物、建築、天空、奇景。花一次只鋪一種，動物會自己慢慢走，建築可以疊放。每一件都靠日常使用解鎖，不用刻意刷。",
+        "planet.o5t": "留給好奇的人的小秘密", "planet.o5": "把星球轉滿一圈、在 22:00–05:00 之間打開、或者同一天完成喝水＋木魚＋粉碎，背面會等著一隻睡著的爪印、彩虹和幾份小驚喜。",
+        "planet.o6t": "一個小故事，三步走完", "planet.o6": "把壓力粉碎、餵飽甦醒的星球，再用清澈的泉水沖一沖。故事就在星球旁邊，想起來為什麼開始時，隨時可以打開。",
+        "planet.note": "數字是一面鏡子，不是分數。沒有排名，也不會清零——星球只是記得你怎樣照顧了自己。",
         "features.eyebrow": "有什麼功能", "features.title": "六個小工具，一個安心角落",
         "features.desc": "所有內容都存進你的帳號，隨時回來都能接著上次的進度。",
         "f1.title": "你的星球", "f1.desc": "一顆鮮活的星球反映你的一天。喝水、木魚、粉碎、續命——四個小動作，一個家。",
