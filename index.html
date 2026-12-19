@@ -350,6 +350,31 @@
     .screen-item .phone img { border-radius: 26px; }
     .screen-item span { font-size: 13px; font-weight: 700; color: var(--muted); }
 
+    /* ---------- Film ---------- */
+    .film {
+      padding: 90px 0;
+      background: linear-gradient(180deg, #FBF9FC 0%, #F6F1FA 100%);
+    }
+    .film .section-head { padding: 0 24px; }
+    .film-frame {
+      position: relative;
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .film-frame video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #1c1426;
+      border-radius: 24px;
+      box-shadow: 0 30px 70px rgba(123, 79, 181, 0.26), 0 8px 24px rgba(123, 79, 181, 0.14);
+      border: 1px solid rgba(123, 79, 181, 0.16);
+    }
+    .film-frame video::cue {
+      background: transparent;
+    }
+
     /* ---------- CTA ---------- */
     .cta-wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px 90px; }
     .cta {
@@ -395,6 +420,9 @@
       .hero-stats { gap: 24px; }
       .feature-grid { grid-template-columns: 1fr; }
       .cta { padding: 50px 22px; }
+      .film { padding: 60px 0; }
+      .film-frame { padding: 0 16px; }
+      .film-frame video { border-radius: 16px; }
       .float-1 { left: 8px; }
       .float-2 { right: 8px; }
       .float-card { font-size: 12px; padding: 10px 12px; }
@@ -416,6 +444,7 @@
       <div class="nav-links">
         <a href="#features" data-i18n="nav.features">Features</a>
         <a href="#screens" data-i18n="nav.screens">Screens</a>
+        <a href="#film" data-i18n="nav.film">Film</a>
       </div>
       <div class="nav-actions">
         <div class="lang" role="group" aria-label="Language">
@@ -518,6 +547,21 @@
       </div>
     </section>
 
+    <!-- FILM -->
+    <section class="film" id="film">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-i18n="film.eyebrow">See It in Motion</span>
+        <h2 data-i18n="film.title">A little over three minutes</h2>
+        <p data-i18n="film.desc">A gentle walkthrough of WorkPulse — in its own words, with English subtitles.</p>
+      </div>
+      <div class="film-frame reveal">
+        <video controls playsinline preload="metadata" poster="video/poster.jpg">
+          <source src="video/workpulse-promo.mp4" type="video/mp4">
+          <span data-i18n="film.fallback">Your browser does not support embedded video.</span>
+        </video>
+      </div>
+    </section>
+
     <!-- CTA -->
     <div class="cta-wrap">
       <section class="cta reveal">
@@ -539,7 +583,7 @@
   <script>
     const I18N = {
       en: {
-        "nav.features": "Features", "nav.screens": "Screens", "nav.launch": "Launch App",
+        "nav.features": "Features", "nav.screens": "Screens", "nav.film": "Film", "nav.launch": "Launch App",
         "hero.eyebrow": "A Gentle Wellbeing Companion", "hero.sub": "Your Gentle Work Buddy",
         "hero.desc": "A small space to release stress, log little joys, and take care of tomorrow you. Every tiny note is a step toward a lighter workday.",
         "hero.cta": "Enter WorkPulse", "hero.secondary": "See the screens",
@@ -554,11 +598,12 @@
         "f6.title": "Memo & To-do", "f6.desc": "Write anything on your mind and tick things off as you go. A small corner that's entirely yours.",
         "screens.eyebrow": "A Closer Look", "screens.title": "Made to feel easy", "screens.desc": "Soft colors, big buttons, no clutter. Here's how each screen feels in your hand.",
         "s1": "Today · Home", "s2": "Stress Shredder", "s3": "Recharge Station", "s4": "Calendar", "s5": "Focus Timer",
+        "film.eyebrow": "See It in Motion", "film.title": "A little over three minutes", "film.desc": "A gentle walkthrough of WorkPulse — in its own words, with English subtitles.", "film.fallback": "Your browser does not support embedded video.",
         "cta.title": "Ready for a lighter workday?", "cta.desc": "Sign in with your email and make this little space yours.", "cta.btn": "Enter WorkPulse",
         "footer.tagline": "Your gentle work buddy · Release, refuel, reset."
       },
       "zh-Hans": {
-        "nav.features": "功能", "nav.screens": "界面", "nav.launch": "进入系统",
+        "nav.features": "功能", "nav.screens": "界面", "nav.film": "影片", "nav.launch": "进入系统",
         "hero.eyebrow": "温柔的身心陪伴", "hero.sub": "你温柔的工作伙伴",
         "hero.desc": "一个小小的空间，放掉压力、记下小确幸，照顾明天的自己。每一条小记录，都是走向轻松工作日的一步。",
         "hero.cta": "进入 WorkPulse", "hero.secondary": "看看界面",
@@ -573,11 +618,12 @@
         "f6.title": "备忘与待办", "f6.desc": "想到什么随手写下来，逐项打勾完成。一个完全属于你的小角落。",
         "screens.eyebrow": "近距离看看", "screens.title": "用起来很轻松", "screens.desc": "柔和的颜色、大大的按钮、没有杂乱元素。看看每个界面在手中的感觉。",
         "s1": "今天 · 首页", "s2": "压力粉碎机", "s3": "续命补给站", "s4": "日历", "s5": "专注计时",
+        "film.eyebrow": "动起来看看", "film.title": "三分钟，认识 WorkPulse", "film.desc": "用英文旁白与字幕，温柔地带你走一遍 WorkPulse 的每个角落。", "film.fallback": "你的浏览器不支持内嵌视频。",
         "cta.title": "准备好迎接轻松的一天了吗？", "cta.desc": "用邮箱登录，把这里变成你的小天地。", "cta.btn": "进入 WorkPulse",
         "footer.tagline": "你温柔的工作伙伴 · 释放、补给、重启。"
       },
       "zh-Hant": {
-        "nav.features": "功能", "nav.screens": "介面", "nav.launch": "進入系統",
+        "nav.features": "功能", "nav.screens": "介面", "nav.film": "影片", "nav.launch": "進入系統",
         "hero.eyebrow": "溫柔的身心陪伴", "hero.sub": "你溫柔的工作夥伴",
         "hero.desc": "一個小小的空間，放掉壓力、記下小確幸，照顧明天的自己。每一則小紀錄，都是邁向輕鬆工作日的一步。",
         "hero.cta": "進入 WorkPulse", "hero.secondary": "看看畫面",
@@ -592,6 +638,7 @@
         "f6.title": "備忘與待辦", "f6.desc": "想到什麼隨手寫下來，逐項打勾完成。一個完全屬於你的小角落。",
         "screens.eyebrow": "近距離看看", "screens.title": "用起來很輕鬆", "screens.desc": "柔和的顏色、大大的按鈕、沒有雜亂元素。看看每個畫面在手上的感覺。",
         "s1": "今天 · 首頁", "s2": "壓力粉碎機", "s3": "續命補給站", "s4": "日曆", "s5": "專注計時",
+        "film.eyebrow": "動起來看看", "film.title": "三分鐘，認識 WorkPulse", "film.desc": "用英文旁白與字幕，溫柔地帶你走一遍 WorkPulse 的每個角落。", "film.fallback": "你的瀏覽器不支援內嵌影片。",
         "cta.title": "準備好迎接輕鬆的一天了嗎？", "cta.desc": "用信箱登入，把這裡變成你的小天地。", "cta.btn": "進入 WorkPulse",
         "footer.tagline": "你溫柔的工作夥伴 · 釋放、補給、重啟。"
       }
