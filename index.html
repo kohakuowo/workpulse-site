@@ -9,7 +9,7 @@
   <script>
   (function () {
     try {
-      var flag = 'wp_landing_20261219';
+      var flag = 'wp_landing_20261219_hero_video';
       if (sessionStorage.getItem(flag)) return;
       sessionStorage.setItem(flag, '1');
       var reload = function () { try { location.reload(); } catch (e) {} };
@@ -251,6 +251,39 @@
       z-index: 2;
     }
     .phone img { width: 100%; display: block; border-radius: 32px; }
+    .hero-video {
+      width: 290px;
+      aspect-ratio: 9 / 16;
+      background: #fff;
+      border-radius: 40px;
+      padding: 9px;
+      border: 1px solid #EDE9F4;
+      box-shadow: 0 30px 70px rgba(123, 79, 181, 0.22), 0 8px 20px rgba(123, 79, 181, 0.10);
+      transform: rotate(-3deg);
+      position: relative;
+      z-index: 2;
+    }
+    .hero-video video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 32px;
+      background: #F6EEFB;
+    }
+    .hero-video-badge {
+      position: absolute;
+      top: 22px;
+      right: 22px;
+      z-index: 3;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(90, 46, 140, 0.78);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
     .float-card {
       position: absolute;
       background: #fff;
@@ -478,7 +511,12 @@
         </div>
       </div>
       <div class="hero-visual">
-        <div class="phone"><img src="screens/home.png" alt="WorkPulse home screen"></div>
+        <div class="hero-video">
+          <video autoplay muted loop playsinline preload="metadata" poster="video/short-poster.jpg" aria-label="WorkPulse 30-second preview">
+            <source src="video/workpulse-social-30s.mp4" type="video/mp4">
+          </video>
+          <span class="hero-video-badge">30 SEC</span>
+        </div>
         <div class="float-card float-1">
           <span class="float-emoji">💧</span>
           <div><span data-i18n="float.water">Water +250 ml</span><small data-i18n="float.waterSub">Hydration tracked</small></div>
