@@ -9,7 +9,7 @@
   <script>
   (function () {
     try {
-      var flag = 'wp_landing_20261219_story_sections';
+      var flag = 'wp_landing_20261219_apk_download';
       if (sessionStorage.getItem(flag)) return;
       sessionStorage.setItem(flag, '1');
       var reload = function () { try { location.reload(); } catch (e) {} };
@@ -490,6 +490,49 @@
       background: transparent;
     }
 
+    /* ---------- Download ---------- */
+    .download {
+      padding: 90px 0;
+      background: linear-gradient(180deg, #F6F2FB 0%, #FBF9FC 100%);
+    }
+    .download-card {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 48px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 40px;
+      align-items: center;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 32px;
+      box-shadow: var(--shadow);
+    }
+    .download-copy h2 {
+      font-size: clamp(30px, 4vw, 42px);
+      letter-spacing: -1.2px;
+      font-weight: 850;
+      margin-bottom: 14px;
+    }
+    .download-copy p { font-size: 17px; color: var(--muted); }
+    .download-meta {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 700;
+      margin-top: 18px;
+    }
+    .download-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .download-hint { font-size: 12px; color: var(--muted); text-align: center; }
+    .cta-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
     /* ---------- CTA ---------- */
     .cta-wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px 90px; }
     .cta {
@@ -526,6 +569,7 @@
       .feature-grid { grid-template-columns: repeat(2, 1fr); }
       .why-inner { grid-template-columns: 1fr; gap: 36px; }
       .outline-grid { grid-template-columns: repeat(2, 1fr); }
+      .download-card { grid-template-columns: 1fr; padding: 36px; }
       .nav-links { display: none; }
     }
     @media (max-width: 600px) {
@@ -541,6 +585,8 @@
       .outline-grid { grid-template-columns: 1fr; padding: 0 18px; }
       .planet-concept { padding: 70px 0; }
       .planet-note { margin: 20px 18px 0; }
+      .download { padding: 70px 0; }
+      .download-card { padding: 30px 22px; border-radius: 24px; }
       .cta { padding: 50px 22px; }
       .film { padding: 60px 0; }
       .film-frame { padding: 0 16px; }
@@ -566,6 +612,7 @@
       <div class="nav-links">
         <a href="#why" data-i18n="nav.why">Why</a>
         <a href="#planet" data-i18n="nav.planet">Planet</a>
+        <a href="#download" data-i18n="nav.apk">APK</a>
         <a href="#features" data-i18n="nav.features">Features</a>
         <a href="#screens" data-i18n="nav.screens">Screens</a>
         <a href="#film" data-i18n="nav.film">Film</a>
@@ -594,6 +641,7 @@
             <span data-i18n="hero.cta">Enter WorkPulse</span> <span>→</span>
           </a>
           <a class="btn btn-ghost" href="#screens" data-i18n="hero.secondary">See the screens</a>
+          <a class="btn btn-ghost" href="downloads/workpulse.apk" download data-i18n="hero.apk">Download APK</a>
         </div>
         <div class="hero-stats">
           <div class="stat"><strong>6</strong><span data-i18n="hero.stat1">Small tools</span></div>
@@ -774,14 +822,36 @@
       </div>
     </section>
 
+    <!-- DOWNLOAD -->
+    <section class="download" id="download">
+      <div class="download-card reveal">
+        <div class="download-copy">
+          <span class="eyebrow" data-i18n="download.eyebrow">ANDROID APP</span>
+          <h2 data-i18n="download.title">Take WorkPulse with you</h2>
+          <p data-i18n="download.desc">Install the APK on your Android phone. Your planet, your records and your little joys travel with you.</p>
+          <div class="download-meta">
+            <span data-i18n="download.version">v0.1.0 · Android APK</span>
+            <span data-i18n="download.meta">Direct download · no store needed</span>
+          </div>
+        </div>
+        <div class="download-actions">
+          <a class="btn btn-primary" href="downloads/workpulse.apk" download data-i18n="download.btn">Download APK</a>
+          <span class="download-hint" data-i18n="download.hint">Open the downloaded file on your phone to install</span>
+        </div>
+      </div>
+    </section>
+
     <!-- CTA -->
     <div class="cta-wrap">
       <section class="cta reveal">
         <h2 data-i18n="cta.title">Ready for a lighter workday?</h2>
         <p data-i18n="cta.desc">Sign in with your email and make this little space yours.</p>
-        <a class="btn btn-primary" href="./app/">
-          <span data-i18n="cta.btn">Enter WorkPulse</span> <span>→</span>
-        </a>
+        <div class="cta-btns">
+          <a class="btn btn-primary" href="./app/">
+            <span data-i18n="cta.btn">Enter WorkPulse</span> <span>→</span>
+          </a>
+          <a class="btn btn-ghost" href="downloads/workpulse.apk" download data-i18n="cta.apk">Download APK</a>
+        </div>
       </section>
     </div>
   </main>
@@ -795,10 +865,10 @@
   <script>
     const I18N = {
       en: {
-        "nav.why": "Why", "nav.planet": "Planet", "nav.features": "Features", "nav.screens": "Screens", "nav.film": "Film", "nav.launch": "Launch App",
+        "nav.why": "Why", "nav.planet": "Planet", "nav.apk": "APK", "nav.features": "Features", "nav.screens": "Screens", "nav.film": "Film", "nav.launch": "Launch App",
         "hero.eyebrow": "A Gentle Wellbeing Companion", "hero.sub": "Your Gentle Work Buddy",
         "hero.desc": "A small space to release stress, log little joys, and take care of tomorrow you. Every tiny note is a step toward a lighter workday.",
-        "hero.cta": "Enter WorkPulse", "hero.secondary": "See the screens",
+        "hero.cta": "Enter WorkPulse", "hero.secondary": "See the screens", "hero.apk": "Download APK",
         "hero.stat1": "Small tools", "hero.stat2": "Languages", "hero.stat3": "Little joys", "float.water": "Water +250 ml", "float.waterSub": "Hydration tracked", "float.knock": "Knock ×12", "float.knockSub": "Stress relieved",
         "why.eyebrow": "WHY WORKPULSE", "why.title": "I wanted a gentler place to land.",
         "why.lead": "Workdays are full of tiny pressures. Most wellbeing apps ask for more discipline, more logging, more streaks. I wanted the opposite: a small space that meets you as you are, where one tap is enough and nothing is a test.",
@@ -826,14 +896,15 @@
         "screens.eyebrow": "A Closer Look", "screens.title": "Made to feel easy", "screens.desc": "Soft colors, big buttons, no clutter. Here's how each screen feels in your hand.",
         "s1": "Today · Home", "s2": "Stress Shredder", "s3": "Recharge Station", "s4": "Calendar", "s5": "Focus Timer",
         "film.eyebrow": "See It in Motion", "film.title": "A little over three minutes", "film.desc": "A gentle walkthrough of WorkPulse — in its own words, with English subtitles.", "film.fallback": "Your browser does not support embedded video.",
-        "cta.title": "Ready for a lighter workday?", "cta.desc": "Sign in with your email and make this little space yours.", "cta.btn": "Enter WorkPulse",
+        "cta.title": "Ready for a lighter workday?", "cta.desc": "Sign in with your email and make this little space yours.", "cta.btn": "Enter WorkPulse", "cta.apk": "Download APK",
+        "download.eyebrow": "ANDROID APP", "download.title": "Take WorkPulse with you", "download.desc": "Install the APK on your Android phone. Your planet, your records and your little joys travel with you.", "download.version": "v0.1.0 · Android 7.0+", "download.meta": "Direct download · no store needed", "download.btn": "Download APK", "download.hint": "Open the downloaded file on your phone to install",
         "footer.tagline": "Your gentle work buddy · Release, refuel, reset."
       },
       "zh-Hans": {
-        "nav.why": "初衷", "nav.planet": "星球", "nav.features": "功能", "nav.screens": "界面", "nav.film": "影片", "nav.launch": "进入系统",
+        "nav.why": "初衷", "nav.planet": "星球", "nav.apk": "APK", "nav.features": "功能", "nav.screens": "界面", "nav.film": "影片", "nav.launch": "进入系统",
         "hero.eyebrow": "温柔的身心陪伴", "hero.sub": "你温柔的工作伙伴",
         "hero.desc": "一个小小的空间，放掉压力、记下小确幸，照顾明天的自己。每一条小记录，都是走向轻松工作日的一步。",
-        "hero.cta": "进入 WorkPulse", "hero.secondary": "看看界面",
+        "hero.cta": "进入 WorkPulse", "hero.secondary": "看看界面", "hero.apk": "下载 APK",
         "hero.stat1": "个小工具", "hero.stat2": "种语言", "hero.stat3": "份小确幸", "float.water": "喝水 +250 毫升", "float.waterSub": "记录每日饮水", "float.knock": "木鱼 ×12", "float.knockSub": "敲走压力",
         "why.eyebrow": "为什么做 WORKPULSE", "why.title": "我想要一个可以更温柔落脚的地方。",
         "why.lead": "工作日里有很多细小的消耗。大多数健康工具却在要求更多自律、更多打卡、更多连续天数。我想要相反的东西：一个小空间，接纳你现在的样子；轻轻一按就够了，任何事情都不是考试。",
@@ -861,14 +932,15 @@
         "screens.eyebrow": "近距离看看", "screens.title": "用起来很轻松", "screens.desc": "柔和的颜色、大大的按钮、没有杂乱元素。看看每个界面在手中的感觉。",
         "s1": "今天 · 首页", "s2": "压力粉碎机", "s3": "续命补给站", "s4": "日历", "s5": "专注计时",
         "film.eyebrow": "动起来看看", "film.title": "三分钟，认识 WorkPulse", "film.desc": "用英文旁白与字幕，温柔地带你走一遍 WorkPulse 的每个角落。", "film.fallback": "你的浏览器不支持内嵌视频。",
-        "cta.title": "准备好迎接轻松的一天了吗？", "cta.desc": "用邮箱登录，把这里变成你的小天地。", "cta.btn": "进入 WorkPulse",
+        "cta.title": "准备好迎接轻松的一天了吗？", "cta.desc": "用邮箱登录，把这里变成你的小天地。", "cta.btn": "进入 WorkPulse", "cta.apk": "下载 APK",
+        "download.eyebrow": "ANDROID 应用", "download.title": "把 WorkPulse 带在身边", "download.desc": "在 Android 手机上安装 APK。你的星球、记录和小确幸，都会跟着你一起走。", "download.version": "v0.1.0 · Android 7.0+", "download.meta": "直接下载 · 无需应用商店", "download.btn": "下载 APK", "download.hint": "在手机上打开下载好的文件即可安装",
         "footer.tagline": "你温柔的工作伙伴 · 释放、补给、重启。"
       },
       "zh-Hant": {
-        "nav.why": "初衷", "nav.planet": "星球", "nav.features": "功能", "nav.screens": "介面", "nav.film": "影片", "nav.launch": "進入系統",
+        "nav.why": "初衷", "nav.planet": "星球", "nav.apk": "APK", "nav.features": "功能", "nav.screens": "介面", "nav.film": "影片", "nav.launch": "進入系統",
         "hero.eyebrow": "溫柔的身心陪伴", "hero.sub": "你溫柔的工作夥伴",
         "hero.desc": "一個小小的空間，放掉壓力、記下小確幸，照顧明天的自己。每一則小紀錄，都是邁向輕鬆工作日的一步。",
-        "hero.cta": "進入 WorkPulse", "hero.secondary": "看看畫面",
+        "hero.cta": "進入 WorkPulse", "hero.secondary": "看看畫面", "hero.apk": "下載 APK",
         "hero.stat1": "個小工具", "hero.stat2": "種語言", "hero.stat3": "份小確幸", "float.water": "喝水 +250 毫升", "float.waterSub": "記錄每日飲水", "float.knock": "木魚 ×12", "float.knockSub": "敲走壓力",
         "why.eyebrow": "為什麼做 WORKPULSE", "why.title": "我想要一個可以更溫柔落腳的地方。",
         "why.lead": "工作日裡有很多細小的消耗。大多數健康工具卻在要求更多自律、更多打卡、更多連續天數。我想要相反的東西：一個小空間，接納你現在的樣子；輕輕一按就夠了，任何事情都不是考試。",
@@ -896,7 +968,8 @@
         "screens.eyebrow": "近距離看看", "screens.title": "用起來很輕鬆", "screens.desc": "柔和的顏色、大大的按鈕、沒有雜亂元素。看看每個畫面在手上的感覺。",
         "s1": "今天 · 首頁", "s2": "壓力粉碎機", "s3": "續命補給站", "s4": "日曆", "s5": "專注計時",
         "film.eyebrow": "動起來看看", "film.title": "三分鐘，認識 WorkPulse", "film.desc": "用英文旁白與字幕，溫柔地帶你走一遍 WorkPulse 的每個角落。", "film.fallback": "你的瀏覽器不支援內嵌影片。",
-        "cta.title": "準備好迎接輕鬆的一天了嗎？", "cta.desc": "用信箱登入，把這裡變成你的小天地。", "cta.btn": "進入 WorkPulse",
+        "cta.title": "準備好迎接輕鬆的一天了嗎？", "cta.desc": "用信箱登入，把這裡變成你的小天地。", "cta.btn": "進入 WorkPulse", "cta.apk": "下載 APK",
+        "download.eyebrow": "ANDROID 應用程式", "download.title": "把 WorkPulse 帶在身邊", "download.desc": "在 Android 手機上安裝 APK。你的星球、紀錄和小確幸，都會跟著你一起走。", "download.version": "v0.1.0 · Android 7.0+", "download.meta": "直接下載 · 不需應用程式商店", "download.btn": "下載 APK", "download.hint": "在手機上開啟下載好的檔案即可安裝",
         "footer.tagline": "你溫柔的工作夥伴 · 釋放、補給、重啟。"
       }
     };
