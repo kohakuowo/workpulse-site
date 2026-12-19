@@ -115,6 +115,10 @@
       background: linear-gradient(135deg, var(--blue), var(--purple));
       box-shadow: 0 6px 16px rgba(123, 79, 181, 0.25);
     }
+    .logo-img { display: block; height: auto; }
+    .nav .logo-img { width: 168px; }
+    footer .logo-img { width: 190px; }
+    .hero .logo-img { width: min(100%, 560px); margin-bottom: 12px; }
     .nav-links { display: flex; gap: 28px; }
     .nav-links a {
       color: var(--muted);
@@ -407,8 +411,7 @@
   <header>
     <nav class="nav">
       <a class="brand" href="./index.html">
-        <span class="brand-mark">🐾</span>
-        <span>WorkPulse</span>
+        <img class="logo-img" src="workpulse_logo.png" alt="WorkPulse">
       </a>
       <div class="nav-links">
         <a href="#features" data-i18n="nav.features">Features</a>
@@ -430,7 +433,7 @@
     <section class="hero">
       <div class="hero-copy">
         <span class="eyebrow" data-i18n="hero.eyebrow">A Gentle Wellbeing Companion</span>
-        <h1>WorkPulse</h1>
+        <img class="logo-img" src="workpulse_logo.png" alt="WorkPulse">
         <p class="hero-sub" data-i18n="hero.sub">Your Gentle Work Buddy</p>
         <p class="hero-desc" data-i18n="hero.desc">A small space to release stress, log little joys, and take care of tomorrow you. Every tiny note is a step toward a lighter workday.</p>
         <div class="hero-btns">
@@ -528,7 +531,7 @@
   </main>
 
   <footer>
-    <a class="brand" href="./index.html"><span class="brand-mark">🐾</span><span>WorkPulse</span></a>
+    <a class="brand" href="./index.html"><img class="logo-img" src="workpulse_logo.png" alt="WorkPulse"></a>
     <div data-i18n="footer.tagline">Your gentle work buddy · Release, refuel, reset.</div>
     <div style="margin-top:8px">© 2026 WorkPulse</div>
   </footer>
